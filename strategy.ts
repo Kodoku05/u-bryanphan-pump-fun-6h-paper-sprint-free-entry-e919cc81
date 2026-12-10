@@ -1,12 +1,12 @@
 import type {BotState, Batch, OrderInput} from './vendor/makefun-bot.ts';
 
 export const defaultParams = {
-  buyers: 12, minTrades: 70, flow: 1.5, window: 120, medium: 480,
-  minReserve: 6, maxReserve: 78, nearHigh: .94, acceleration: .65,
+  buyers: 70, minTrades: 200, flow: 4, window: 120, medium: 480,
+  creatorExit: .04, minSlots: 4, sellRatio: .8, creatorTolerance: .3, minAge: 20, highWindow: 480, reversal: .07, collapse: .65, minReserve: 6, maxReserve: 90, nearHigh: .94, acceleration: .65,
   target: 1.8, dipTarget: .65, tranche: .4, addGain: .04, addDelay: 16,
   stop: .22, trail: .24, arm: .10, hold: 2400, stale: 240,
-  dipBuyers: 10, dipReserve: 12, dipStop: .16, dipProfit: .26,
-  cooldown: 2400, harvest: 0, harvestReserve: 90, exposure: .44,
+  dipBuyers: 40, dipReserve: 18, dipStop: .16, dipProfit: .26,
+  cooldown: 2400, harvest: .2, harvestReserve: 90, exposure: .44,
 };
 export type Params = typeof defaultParams;
 type Tick = {s:number; q:number; buy:boolean; user:string; creator:boolean; p:number; r:number};
@@ -30,8 +30,8 @@ export function createStrategy(overrides:Partial<Params>={}) {
         hi=Math.max(hi,t.p);lo=Math.min(lo,t.p);
       } else if(age<=p.window*2)prior+=t.buy?t.q:-t.q;
     }
-    let high=0;for(const b of c.prices)if(slot-b.s<=2400)high=Math.max(high,b.hi);
-    return {buy,sell,net:buy-sell,prior,medium,large,cs,cb,hi,lo,high,buyers:buyers.size,sellers:sellers.size,slots:slots.size};
+    let high=0,dipHigh=0;for(const b of c.prices){if(slot-b.s<=p.highWindow)high=Math.max(high,b.hi);if(slot-b.s<=2400)dipHigh=Math.max(dipHigh,b.hi);}
+    return {buy,sell,net:buy-sell,prior,medium,large,cs,cb,hi,lo,high,dipHigh,buyers:buyers.size,sellers:sellers.size,slots:slots.size};
   }
   function liquidation(s:BotState,mint:string) {
     const h=s.positions.get(mint),c=s.curves.get(mint);if(!h||!c)return 0;
@@ -40,7 +40,8 @@ export function createStrategy(overrides:Partial<Params>={}) {
     const fee=s.hello.fees.protocol_bps_fallback+s.hello.fees.creator_bps_fallback;
     return Math.max(0,Number(capped)*(1-fee/10000)-Number(s.txFeeLamports()))/SOL;
   }
-  return {onBatch(s:BotState,b:Batch):OrderInput[] {
+  const diagnostics:Record<string,number>={};
+  return {diagnostics,onBatch(s:BotState,b:Batch):OrderInput[] {
     if(!firstSlot)firstSlot=b.slot;
     const touched=new Set<string>();
     for(const e of b.events) {
@@ -77,20 +78,20 @@ export function createStrategy(overrides:Partial<Params>={}) {
       c.peak=Math.max(c.peak,c.price);c.entryReserve=Math.max(c.entryReserve,c.reserve);
       const held=b.slot-c.opened,probe=c.sleeve==='probe',dip=c.sleeve==='dip';
       const invalid=gain<-(dip?p.dipStop:p.stop),trail=c.peak>c.entryPrice*(1+p.arm)&&c.price<c.peak*(1-p.trail);
-      const reversal=held>25&&st.net< -Math.max(1,c.reserve*.07)&&st.sell>st.buy*1.5;
-      const creator=st.cs>Math.max(.6,c.reserve*.04);
-      const exit=invalid||trail||reversal||creator||c.reserve<c.entryReserve*.65||b.slot-c.last>p.stale||held>(probe?80:dip?1000:p.hold)||(dip&&gain>p.dipProfit);
+      const reversal=held>25&&st.net< -Math.max(1,c.reserve*p.reversal)&&st.sell>st.buy*1.5;
+      const creator=st.cs>Math.max(.6,c.reserve*p.creatorExit);
+      const exit=invalid||trail||reversal||creator||c.reserve<c.entryReserve*p.collapse||b.slot-c.last>p.stale||held>(probe?80:dip?1000:p.hold)||(dip&&gain>p.dipProfit);
       const harvest=!probe&&!dip&&!c.harvested&&p.harvest>0&&(gain>p.harvest||c.reserve>p.harvestReserve);
-      if(exit||harvest){orders.push({side:'sell',mint,token_amount:harvest&&!exit?h.token_amount/2n:h.token_amount,max_slippage_bps:10000});selling.add(mint);c.action=b.slot+12;if(harvest)c.harvested=true;}
+      if(exit||harvest){const reason=invalid?"stop":trail?"trail":reversal?"flow":creator?"creator":c.reserve<c.entryReserve*p.collapse?"collapse":b.slot-c.last>p.stale?"stale":harvest?"harvest":"hold";diagnostics[reason]=(diagnostics[reason]||0)+1;orders.push({side:'sell',mint,token_amount:harvest&&!exit?h.token_amount/2n:h.token_amount,max_slippage_bps:10000});selling.add(mint);c.action=b.slot+12;if(harvest)c.harvested=true;}
     }
     const elapsed=firstTime?nowTime-firstTime:(b.slot-firstSlot)*.4;
     const behind=qualified.size<Math.min(24,Math.max(4,Math.ceil(elapsed/3600*5)));
     const candidates:{mint:string;score:number;kind:string;target:number}[]=[];
-    for(const mint of touched){const c=coins.get(mint)!;if(pending.has(mint)||selling.has(mint)||b.slot<c.action||s.curves.get(mint)?.complete||b.slot-c.born<20||c.reserve<3)continue;
+    for(const mint of touched){const c=coins.get(mint)!;if(pending.has(mint)||selling.has(mint)||b.slot<c.action||s.curves.get(mint)?.complete||b.slot-c.born<p.minAge||c.reserve<3)continue;
       const st=stats(c,b.slot),h=s.positions.get(mint);
-      const base=c.count>=p.minTrades&&st.slots>=4&&st.cs<.3&&st.large<Math.max(1.5,c.reserve*.12);
-      const momentum=base&&c.reserve>=p.minReserve&&c.reserve<=p.maxReserve&&st.buyers>=p.buyers&&st.net>=p.flow&&st.medium>0&&st.net>st.prior*p.acceleration&&st.sell<st.buy*.55&&c.price>=st.high*p.nearHigh;
-      const dip=base&&c.reserve>=p.dipReserve&&st.buyers>=p.dipBuyers&&c.price<st.high*.78&&c.price>st.high*.55&&c.price>st.lo*1.04&&st.net>.5&&st.medium>=0;
+      const base=c.count>=p.minTrades&&st.slots>=p.minSlots&&st.cs<p.creatorTolerance&&st.large<Math.max(1.5,c.reserve*.12);
+      const momentum=base&&c.reserve>=p.minReserve&&c.reserve<=p.maxReserve&&st.buyers>=p.buyers&&st.net>=p.flow&&st.medium>0&&st.net>st.prior*p.acceleration&&st.sell<st.buy*p.sellRatio&&c.price>=st.high*p.nearHigh;
+      const dip=base&&c.reserve>=p.dipReserve&&st.buyers>=p.dipBuyers&&c.price<st.dipHigh*.78&&c.price>st.dipHigh*.55&&c.price>st.lo*1.04&&st.net>.5&&st.medium>=0;
       const probe=behind&&!qualified.has(mint)&&st.buyers>=4&&st.net>.3&&c.reserve>=5&&st.slots>=3;
       if(!momentum&&!dip&&!probe)continue;
       const kind=momentum?'momentum':dip?'dip':'probe';if(dd>.4&&kind!=='probe')continue;
