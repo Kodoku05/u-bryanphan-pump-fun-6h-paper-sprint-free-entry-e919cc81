@@ -3,10 +3,10 @@
   "phase": "dev",
   "kit": "/home/hatch/workspace/makefun/u-bryanphan-pump-fun-6h-paper-sprint-free-entry-e919cc81-kit-dir/u-bryanphan-pump-fun-6h-paper-sprint-free-entry-e919cc81-kit",
   "repo": "/home/hatch/workspace/makefun/u-bryanphan-pump-fun-6h-paper-sprint-free-entry-e919cc81-entry",
-  "commit": "9cd7a8048312ce6468bd6049b3f9276aa66fc5ab",
+  "commit": "f6e0d410f05727eec02361021c2205c2a9fc5aa3",
   "source": "commit",
   "source_bundle": true,
-  "received_at": "2026-12-10T07:50:54.664Z",
+  "received_at": "2026-12-10T07:58:03.468Z",
   "transcripts": null,
   "env_file": null,
   "checks": [
@@ -15,7 +15,7 @@
       "phase": "intake",
       "title": "Competition is not taking entries",
       "status": "pass",
-      "reason": "now (2026-12-10T07:50:54.664Z) is between the opening, 2026-12-10T06:20:58.000Z, and the entry deadline, 2026-12-11T18:25:00.000Z; the site also checks the competition is open when you submit",
+      "reason": "now (2026-12-10T07:58:03.468Z) is between the opening, 2026-12-10T06:20:58.000Z, and the entry deadline, 2026-12-11T18:25:00.000Z; the site also checks the competition is open when you submit",
       "fix": null
     },
     {
@@ -23,7 +23,7 @@
       "phase": "local",
       "title": "Repository within the intake caps",
       "status": "pass",
-      "reason": "9 files, 43,808 bytes at 9cd7a8048312ce6468bd6049b3f9276aa66fc5ab: within the intake's caps (each file at most 100 MiB, at most 100,000 entries, the archive at most 1 GiB and the repository at most 512 MiB)",
+      "reason": "38 files, 381,368 bytes at f6e0d410f05727eec02361021c2205c2a9fc5aa3: within the intake's caps (each file at most 100 MiB, at most 100,000 entries, the archive at most 1 GiB and the repository at most 512 MiB)",
       "fix": null
     },
     {
