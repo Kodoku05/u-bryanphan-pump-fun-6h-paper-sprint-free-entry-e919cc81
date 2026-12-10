@@ -3,10 +3,10 @@ import type {BotState, Batch, OrderInput} from './vendor/makefun-bot.ts';
 export const defaultParams = {
   buyers: 70, minTrades: 200, flow: 4, window: 120, medium: 480,
   creatorExit: .04, minSlots: 4, sellRatio: .8, creatorTolerance: .3, minAge: 20, highWindow: 480, reversal: .07, collapse: .65, minReserve: 6, maxReserve: 90, nearHigh: .94, acceleration: .65,
-  target: 1.8, dipTarget: .65, tranche: .4, addGain: .04, addDelay: 16,
+  target: 2.2, dipTarget: .65, tranche: .4, addGain: .02, addDelay: 10,
   stop: .22, trail: .24, arm: .10, hold: 2400, stale: 240,
-  dipBuyers: 40, dipReserve: 18, dipStop: .16, dipProfit: .26,
-  cooldown: 2400, harvest: .2, harvestReserve: 90, exposure: .44,
+  dipBuyers: 60, dipReserve: 18, dipStop: .16, dipProfit: .26,
+  cooldown: 2400, harvest: .15, harvestReserve: 90, exposure: .44,
 };
 export type Params = typeof defaultParams;
 type Tick = {s:number; q:number; buy:boolean; user:string; creator:boolean; p:number; r:number};
