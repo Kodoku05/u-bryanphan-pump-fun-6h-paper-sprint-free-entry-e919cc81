@@ -1,0 +1,38 @@
+{
+  "method": "In-process replay using the extracted kit engine on four retained official stress copies; NOT a completed ten-copy official grade. Nearest-rank percentiles match the kit convention.",
+  "requested_process_copies": 10,
+  "process_jobs": 2,
+  "process_timebox_minutes": 12,
+  "completed_retained_copies": 4,
+  "lost": 3,
+  "median_lamports": "-1246280503",
+  "p10_lamports": "-1360393634",
+  "p90_lamports": "227877828",
+  "mean_lamports": "-858901987",
+  "runs": [
+    {
+      "copy": "blocks-01",
+      "net_pnl_lamports": "-1246280503",
+      "max_drawdown": 0.13276033739407234,
+      "distinct_mints": 60
+    },
+    {
+      "copy": "blocks-02",
+      "net_pnl_lamports": "-1056811639",
+      "max_drawdown": 0.16787282783794266,
+      "distinct_mints": 56
+    },
+    {
+      "copy": "blocks-03",
+      "net_pnl_lamports": "-1360393634",
+      "max_drawdown": 0.14731582650000008,
+      "distinct_mints": 57
+    },
+    {
+      "copy": "blocks-04",
+      "net_pnl_lamports": "227877828",
+      "max_drawdown": 0.03585824975631047,
+      "distinct_mints": 58
+    }
+  ]
+}

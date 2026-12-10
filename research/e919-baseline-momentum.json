@@ -1,0 +1,614 @@
+{
+  "competition": "u-bryanphan-pump-fun-6h-paper-sprint-free-entry-e919cc81",
+  "phase": "dev",
+  "driver": "process",
+  "bot": {
+    "path": "/home/hatch/workspace/makefun/u-bryanphan-pump-fun-6h-paper-sprint-free-entry-e919cc81-kit-dir/u-bryanphan-pump-fun-6h-paper-sprint-free-entry-e919cc81-kit/baselines/pilot/momentum",
+    "commit": "worktree@f6edcd40472b",
+    "source": "worktree",
+    "dirty": false,
+    "snapshot_sha256": "08e6d90b93e4f212d6f441cc84edc968da2b49c9c4be53364316545a90a3c84e"
+  },
+  "status": "finished",
+  "error": null,
+  "valid": true,
+  "invalid_reason": null,
+  "result": {
+    "schema": "agent-fun/score/v1",
+    "harness": {
+      "kind": "pumpfun-replay/v2",
+      "version": "harness@86e522e2152e3397718141891f4f7a321e6549af7e32dae0bed88f38d431c2ce node v24.22.1"
+    },
+    "scorer_version": "scorer@0651fd0b4e3cc481323f37b68e40cc60a68b2a929983c87b4d22d215dc4fb50d",
+    "image_digest": null,
+    "dataset_sha256": "b661ceee26070f1f07eced009b43dda699e1e96d40a6724c7e72273b1e3715a9",
+    "action_log_sha256": "1b061deca0b54c0a510b22cc2edde0e84fcd040b9f5db9c89b919fe5d71950d8",
+    "seed": "12707431607467451007",
+    "performance": {
+      "kind": "pumpfun-replay/v2",
+      "metrics": {
+        "net_pnl_lamports": "-9614660825",
+        "return": "-0.961466082",
+        "sharpe": "-0.600537263",
+        "sortino": "-0.523490670",
+        "max_drawdown": "0.967515092",
+        "win_rate": "0.064935064",
+        "round_trips": 77,
+        "fills": 410,
+        "rejected": 31164,
+        "failed_txs": 6,
+        "distinct_mints": 46,
+        "fees_lamports": "1017015202",
+        "tx_fees_lamports": "43785000",
+        "fee_fallback_fills": 292,
+        "per_token": [
+          {
+            "mint": "14DiEAjsvyGCKpjnEzXRJRQY1pVTLgC2wourSAQ7pump",
+            "realized_pnl_lamports": "-1905435",
+            "fills": 2,
+            "fees_lamports": "228581"
+          },
+          {
+            "mint": "22Xy8R51xVGNo1Z4Q9ASe5oDZKDjMoVxQP2crYwRpump",
+            "realized_pnl_lamports": "-1957720",
+            "fills": 2,
+            "fees_lamports": "735782"
+          },
+          {
+            "mint": "2h8CtBgK8owwz8oSsUtnhHYcZZhRAgbsHuZEUgKypump",
+            "realized_pnl_lamports": "-3610498",
+            "fills": 2,
+            "fees_lamports": "206997"
+          },
+          {
+            "mint": "2ubmZnpRNWbm5xfkhGiLhmCqgHeDUx2JxCxEaryZpump",
+            "realized_pnl_lamports": "-4130019",
+            "fills": 2,
+            "fees_lamports": "785823"
+          },
+          {
+            "mint": "3EnBmqQ6Xiie3aPTQnuh5t5FdjVvxpSB5DqpvgxxZnGu",
+            "realized_pnl_lamports": "-130391517",
+            "fills": 11,
+            "fees_lamports": "12550639"
+          },
+          {
+            "mint": "3FZxbq9NdhrYrv1jYqYdp5bmdbAF8ZGyYNTBCnNrpump",
+            "realized_pnl_lamports": "-966832031",
+            "fills": 24,
+            "fees_lamports": "87809173"
+          },
+          {
+            "mint": "3k9Nxjm57399WRKNzvkw6dbN8BS6KSXQEHYmg15Ypump",
+            "realized_pnl_lamports": "-85465374",
+            "fills": 6,
+            "fees_lamports": "6632249"
+          },
+          {
+            "mint": "45STifqTESrJ9caQga79Zox7fzZNWYaUpcWtANtqpump",
+            "realized_pnl_lamports": "-703265",
+            "fills": 2,
+            "fees_lamports": "243798"
+          },
+          {
+            "mint": "4CjnHut33ZgRApPEs7BmBsTcwEzS99oPQzfvg86ypump",
+            "realized_pnl_lamports": "-90778202",
+            "fills": 4,
+            "fees_lamports": "9241435"
+          },
+          {
+            "mint": "4EefGZGf9aQ9oVumL5yeWvj7eBxV164doNE2awSHpump",
+            "realized_pnl_lamports": "-316787868",
+            "fills": 23,
+            "fees_lamports": "45103867"
+          },
+          {
+            "mint": "4QwXhoEHXDoNEGFXzxeC5fgg3Ka4W7bhudbD2fzPpump",
+            "realized_pnl_lamports": "-102925016",
+            "fills": 8,
+            "fees_lamports": "10040022"
+          },
+          {
+            "mint": "4ufdcDYmgpRR2HHAP3uioyyuMjsCahAv9W9aXpTzpump",
+            "realized_pnl_lamports": "-178776483",
+            "fills": 6,
+            "fees_lamports": "18998308"
+          },
+          {
+            "mint": "5sQyLNyzJSHAsEBXKdxTdBtneXkvQQaDZX5JjtDdpump",
+            "realized_pnl_lamports": "-625421783",
+            "fills": 22,
+            "fees_lamports": "83376795"
+          },
+          {
+            "mint": "66Zp3XP87jzp7b5ezcwwct9fX9wgvgAu8rYJAkDFpump",
+            "realized_pnl_lamports": "-97382980",
+            "fills": 15,
+            "fees_lamports": "55046048"
+          },
+          {
+            "mint": "68nyvvdiYPxQXoAB1KYtACmyeAE636BERP5gj95jpump",
+            "realized_pnl_lamports": "-2286603",
+            "fills": 4,
+            "fees_lamports": "476455"
+          },
+          {
+            "mint": "6HySTmrKNsMvBLYa2BPNZ2QdarSvsHoWoQb1M6F9pump",
+            "realized_pnl_lamports": "-802583689",
+            "fills": 14,
+            "fees_lamports": "42367542"
+          },
+          {
+            "mint": "6aaeAe9QCtyiRbW4LhsFiseXazdZma5o4DEnn82fpump",
+            "realized_pnl_lamports": "-503557141",
+            "fills": 15,
+            "fees_lamports": "49904603"
+          },
+          {
+            "mint": "74JV696LFzBH4DBPJdteq7GZWi8Nj8AU6s1J3ymJpump",
+            "realized_pnl_lamports": "-322681808",
+            "fills": 4,
+            "fees_lamports": "7172499"
+          },
+          {
+            "mint": "7FX3mAuWS5VcLVs1UxJ8U2kN4Uq5LcYKtWERXyEXpump",
+            "realized_pnl_lamports": "-869942567",
+            "fills": 22,
+            "fees_lamports": "80210636"
+          },
+          {
+            "mint": "7LpyukedhAZd2G84adFcibAnLc6frz75nE5MwSTdpump",
+            "realized_pnl_lamports": "-1030651",
+            "fills": 2,
+            "fees_lamports": "240982"
+          },
+          {
+            "mint": "7LsEnCCTpDXBKXQiTJFnALXAg71FKR2Z2m4hmeMtpump",
+            "realized_pnl_lamports": "-1799767",
+            "fills": 2,
+            "fees_lamports": "229918"
+          },
+          {
+            "mint": "8394EK8Nx9mkxgrzf4sz5e6XG5CVUCecnjMaKqJ5pump",
+            "realized_pnl_lamports": "-45783907",
+            "fills": 9,
+            "fees_lamports": "5342187"
+          },
+          {
+            "mint": "87NEsxKHKnyjQ22k9jjDfL4XrZFRWhmsu7dDGbenpump",
+            "realized_pnl_lamports": "-1314449",
+            "fills": 2,
+            "fees_lamports": "236061"
+          },
+          {
+            "mint": "8FN62vy4iGFytqkRCq7K3y1XjYGWrLohXe6eypLPpump",
+            "realized_pnl_lamports": "-450598",
+            "fills": 2,
+            "fees_lamports": "246995"
+          },
+          {
+            "mint": "9Tk3UZW4BPcVc2KPqRRMaxBqeTKfBHAUGwHxmbfCpump",
+            "realized_pnl_lamports": "-1331367",
+            "fills": 4,
+            "fees_lamports": "488547"
+          },
+          {
+            "mint": "9nUCmRzpZJ2eo5Ke5JMsqJfYYa5HNzjjHv1kNgn8pump",
+            "realized_pnl_lamports": "104522426",
+            "fills": 16,
+            "fees_lamports": "62606582"
+          },
+          {
+            "mint": "9sZFdt2qmzaD9Dwt4normDZ8gfF9tnYBB2ERojPypump",
+            "realized_pnl_lamports": "-13216698",
+            "fills": 8,
+            "fees_lamports": "16624318"
+          },
+          {
+            "mint": "AHq4n3R8BAC4Feara3dZ3BjYRLvJn8a2GgQCfsVopump",
+            "realized_pnl_lamports": "-1867064",
+            "fills": 3,
+            "fees_lamports": "2111330"
+          },
+          {
+            "mint": "BeCPzU2syWrLUz3BfY5RMhKzYM8Nqj2MrSZuSdMTpump",
+            "realized_pnl_lamports": "-70123782",
+            "fills": 8,
+            "fees_lamports": "17746323"
+          },
+          {
+            "mint": "BkTSjMAmRmR6NMXCeBxomrk4gF4xb3RTGiDN4Eaopump",
+            "realized_pnl_lamports": "-699988089",
+            "fills": 16,
+            "fees_lamports": "41168486"
+          },
+          {
+            "mint": "CQSzpKx2G2Z2Byqa6hQhHc7vqr1vCi1aVZcjxakCpump",
+            "realized_pnl_lamports": "-737313750",
+            "fills": 7,
+            "fees_lamports": "18729888"
+          },
+          {
+            "mint": "CvDkikodQJiikkJWWZ11E75m9wqRnw3BXCszAtS5pump",
+            "realized_pnl_lamports": "158279455",
+            "fills": 19,
+            "fees_lamports": "63288384"
+          },
+          {
+            "mint": "DHYQRPwNiMFFv4t1uY5RaAWoXhA1LdmFpBeXWLiDpump",
+            "realized_pnl_lamports": "-111214735",
+            "fills": 8,
+            "fees_lamports": "11706403"
+          },
+          {
+            "mint": "DjveFfd6so7uvsLkWn44w5Xd5EL2HwdYf4UgSRgnpump",
+            "realized_pnl_lamports": "-155112231",
+            "fills": 5,
+            "fees_lamports": "14295745"
+          },
+          {
+            "mint": "DtjwEAw9qASwLkoKN7xSbLLPKgqEU8BNzzUwggUZpump",
+            "realized_pnl_lamports": "-482589782",
+            "fills": 18,
+            "fees_lamports": "44641035"
+          },
+          {
+            "mint": "Ekdk2VjmPBPqA66gVEdXzi3MY1KxUEh8zTyVcf9kpump",
+            "realized_pnl_lamports": "-935661",
+            "fills": 4,
+            "fees_lamports": "493556"
+          },
+          {
+            "mint": "EvWc68y1GFB1NTWa9DjA51v1xtYykq3tZidSuECkpump",
+            "realized_pnl_lamports": "-431818",
+            "fills": 4,
+            "fees_lamports": "499934"
+          },
+          {
+            "mint": "FQf6cN8Z9RxfD88R2JPbRvufhPU7p9c2G4FqjWGLpump",
+            "realized_pnl_lamports": "-1284422220",
+            "fills": 12,
+            "fees_lamports": "33765268"
+          },
+          {
+            "mint": "FSW7YBiPADrSzp5rNWH1VrviZTfWY3xV1amWkmt7pump",
+            "realized_pnl_lamports": "-256102953",
+            "fills": 21,
+            "fees_lamports": "41986944"
+          },
+          {
+            "mint": "Ffr8hwXN16eYMLaBbJwsPqKDmZor7Su31rqP5LNzpump",
+            "realized_pnl_lamports": "-913834",
+            "fills": 4,
+            "fees_lamports": "493832"
+          },
+          {
+            "mint": "GiupJo2Uhk8yk39VgPhs7uU69n7RWK7qzh4qNL4mYDFe",
+            "realized_pnl_lamports": "-488508403",
+            "fills": 16,
+            "fees_lamports": "52647657"
+          },
+          {
+            "mint": "Gptip7Va99EXR68E2aKTPzN2ED7mN6nqYUy47VkSpump",
+            "realized_pnl_lamports": "-456917",
+            "fills": 2,
+            "fees_lamports": "246916"
+          },
+          {
+            "mint": "GvgjaLqnNXq9wFtwfpuFAFF4rXMgXHuGv5y7ArqFpump",
+            "realized_pnl_lamports": "-194761126",
+            "fills": 8,
+            "fees_lamports": "20048826"
+          },
+          {
+            "mint": "HeiybVuKHoMGC9i6MB1F1HjGpHaxsKfy5uxhYH4Tpump",
+            "realized_pnl_lamports": "-456917",
+            "fills": 2,
+            "fees_lamports": "246916"
+          },
+          {
+            "mint": "HgUvEozPhVdFaVe2wUbaDFDmZtuxnnunwoGhJafvpump",
+            "realized_pnl_lamports": "-197291571",
+            "fills": 7,
+            "fees_lamports": "8502396"
+          },
+          {
+            "mint": "mb9PoUuicZgj2tgZ9Ze95XiaKUZgmQegCewitj5pump",
+            "realized_pnl_lamports": "-21924417",
+            "fills": 13,
+            "fees_lamports": "47248521"
+          }
+        ],
+        "interval": {
+          "level": "0.900000000",
+          "method": "bootstrap-tokens",
+          "resamples": 1000,
+          "seed": "12707431607467451007",
+          "low_lamports": "-13862286787",
+          "high_lamports": "-5707438213"
+        },
+        "cost_sensitivity": {
+          "fee_multiplier": 2,
+          "net_pnl_lamports": "-9733159512"
+        },
+        "constraints": {
+          "min_fills": 0,
+          "min_distinct_mints": 20,
+          "max_drawdown": "0.500000000",
+          "fills_ok": true,
+          "mints_ok": true,
+          "drawdown_ok": false,
+          "compliant": false,
+          "round_trips": {
+            "min_buy_lamports": "10000000",
+            "counted": 77,
+            "counted_mints": 46
+          }
+        },
+        "contamination": {
+          "no_future_events": true,
+          "final_window_first_block_time": null,
+          "last_graded_receipt_at": null,
+          "window_after_receipts": null,
+          "dataset_sha256": "b661ceee26070f1f07eced009b43dda699e1e96d40a6724c7e72273b1e3715a9"
+        },
+        "counterparties": {
+          "distinct": 2402,
+          "min_per_coin": 0,
+          "per_coin": [
+            {
+              "mint": "14DiEAjsvyGCKpjnEzXRJRQY1pVTLgC2wourSAQ7pump",
+              "distinct": 1
+            },
+            {
+              "mint": "22Xy8R51xVGNo1Z4Q9ASe5oDZKDjMoVxQP2crYwRpump",
+              "distinct": 4
+            },
+            {
+              "mint": "2h8CtBgK8owwz8oSsUtnhHYcZZhRAgbsHuZEUgKypump",
+              "distinct": 35
+            },
+            {
+              "mint": "2ubmZnpRNWbm5xfkhGiLhmCqgHeDUx2JxCxEaryZpump",
+              "distinct": 4
+            },
+            {
+              "mint": "3EnBmqQ6Xiie3aPTQnuh5t5FdjVvxpSB5DqpvgxxZnGu",
+              "distinct": 20
+            },
+            {
+              "mint": "3FZxbq9NdhrYrv1jYqYdp5bmdbAF8ZGyYNTBCnNrpump",
+              "distinct": 205
+            },
+            {
+              "mint": "3k9Nxjm57399WRKNzvkw6dbN8BS6KSXQEHYmg15Ypump",
+              "distinct": 35
+            },
+            {
+              "mint": "45STifqTESrJ9caQga79Zox7fzZNWYaUpcWtANtqpump",
+              "distinct": 3
+            },
+            {
+              "mint": "4CjnHut33ZgRApPEs7BmBsTcwEzS99oPQzfvg86ypump",
+              "distinct": 94
+            },
+            {
+              "mint": "4EefGZGf9aQ9oVumL5yeWvj7eBxV164doNE2awSHpump",
+              "distinct": 81
+            },
+            {
+              "mint": "4QwXhoEHXDoNEGFXzxeC5fgg3Ka4W7bhudbD2fzPpump",
+              "distinct": 25
+            },
+            {
+              "mint": "4ufdcDYmgpRR2HHAP3uioyyuMjsCahAv9W9aXpTzpump",
+              "distinct": 62
+            },
+            {
+              "mint": "5sQyLNyzJSHAsEBXKdxTdBtneXkvQQaDZX5JjtDdpump",
+              "distinct": 123
+            },
+            {
+              "mint": "66Zp3XP87jzp7b5ezcwwct9fX9wgvgAu8rYJAkDFpump",
+              "distinct": 93
+            },
+            {
+              "mint": "68nyvvdiYPxQXoAB1KYtACmyeAE636BERP5gj95jpump",
+              "distinct": 5
+            },
+            {
+              "mint": "6HySTmrKNsMvBLYa2BPNZ2QdarSvsHoWoQb1M6F9pump",
+              "distinct": 116
+            },
+            {
+              "mint": "6aaeAe9QCtyiRbW4LhsFiseXazdZma5o4DEnn82fpump",
+              "distinct": 136
+            },
+            {
+              "mint": "74JV696LFzBH4DBPJdteq7GZWi8Nj8AU6s1J3ymJpump",
+              "distinct": 9
+            },
+            {
+              "mint": "7FX3mAuWS5VcLVs1UxJ8U2kN4Uq5LcYKtWERXyEXpump",
+              "distinct": 286
+            },
+            {
+              "mint": "7LpyukedhAZd2G84adFcibAnLc6frz75nE5MwSTdpump",
+              "distinct": 3
+            },
+            {
+              "mint": "7LsEnCCTpDXBKXQiTJFnALXAg71FKR2Z2m4hmeMtpump",
+              "distinct": 4
+            },
+            {
+              "mint": "8394EK8Nx9mkxgrzf4sz5e6XG5CVUCecnjMaKqJ5pump",
+              "distinct": 27
+            },
+            {
+              "mint": "87NEsxKHKnyjQ22k9jjDfL4XrZFRWhmsu7dDGbenpump",
+              "distinct": 2
+            },
+            {
+              "mint": "8FN62vy4iGFytqkRCq7K3y1XjYGWrLohXe6eypLPpump",
+              "distinct": 1
+            },
+            {
+              "mint": "9Tk3UZW4BPcVc2KPqRRMaxBqeTKfBHAUGwHxmbfCpump",
+              "distinct": 3
+            },
+            {
+              "mint": "9nUCmRzpZJ2eo5Ke5JMsqJfYYa5HNzjjHv1kNgn8pump",
+              "distinct": 148
+            },
+            {
+              "mint": "9sZFdt2qmzaD9Dwt4normDZ8gfF9tnYBB2ERojPypump",
+              "distinct": 29
+            },
+            {
+              "mint": "AHq4n3R8BAC4Feara3dZ3BjYRLvJn8a2GgQCfsVopump",
+              "distinct": 14
+            },
+            {
+              "mint": "BeCPzU2syWrLUz3BfY5RMhKzYM8Nqj2MrSZuSdMTpump",
+              "distinct": 63
+            },
+            {
+              "mint": "BkTSjMAmRmR6NMXCeBxomrk4gF4xb3RTGiDN4Eaopump",
+              "distinct": 57
+            },
+            {
+              "mint": "CQSzpKx2G2Z2Byqa6hQhHc7vqr1vCi1aVZcjxakCpump",
+              "distinct": 373
+            },
+            {
+              "mint": "CvDkikodQJiikkJWWZ11E75m9wqRnw3BXCszAtS5pump",
+              "distinct": 99
+            },
+            {
+              "mint": "DHYQRPwNiMFFv4t1uY5RaAWoXhA1LdmFpBeXWLiDpump",
+              "distinct": 41
+            },
+            {
+              "mint": "DjveFfd6so7uvsLkWn44w5Xd5EL2HwdYf4UgSRgnpump",
+              "distinct": 109
+            },
+            {
+              "mint": "DtjwEAw9qASwLkoKN7xSbLLPKgqEU8BNzzUwggUZpump",
+              "distinct": 104
+            },
+            {
+              "mint": "Ekdk2VjmPBPqA66gVEdXzi3MY1KxUEh8zTyVcf9kpump",
+              "distinct": 2
+            },
+            {
+              "mint": "EvWc68y1GFB1NTWa9DjA51v1xtYykq3tZidSuECkpump",
+              "distinct": 10
+            },
+            {
+              "mint": "FQf6cN8Z9RxfD88R2JPbRvufhPU7p9c2G4FqjWGLpump",
+              "distinct": 41
+            },
+            {
+              "mint": "FSW7YBiPADrSzp5rNWH1VrviZTfWY3xV1amWkmt7pump",
+              "distinct": 84
+            },
+            {
+              "mint": "Ffr8hwXN16eYMLaBbJwsPqKDmZor7Su31rqP5LNzpump",
+              "distinct": 0
+            },
+            {
+              "mint": "GiupJo2Uhk8yk39VgPhs7uU69n7RWK7qzh4qNL4mYDFe",
+              "distinct": 136
+            },
+            {
+              "mint": "Gptip7Va99EXR68E2aKTPzN2ED7mN6nqYUy47VkSpump",
+              "distinct": 0
+            },
+            {
+              "mint": "GvgjaLqnNXq9wFtwfpuFAFF4rXMgXHuGv5y7ArqFpump",
+              "distinct": 81
+            },
+            {
+              "mint": "HeiybVuKHoMGC9i6MB1F1HjGpHaxsKfy5uxhYH4Tpump",
+              "distinct": 0
+            },
+            {
+              "mint": "HgUvEozPhVdFaVe2wUbaDFDmZtuxnnunwoGhJafvpump",
+              "distinct": 26
+            },
+            {
+              "mint": "mb9PoUuicZgj2tgZ9Ze95XiaKUZgmQegCewitj5pump",
+              "distinct": 489
+            }
+          ]
+        }
+      }
+    },
+    "cost": {
+      "pricing_rev": "7fa8fb80b1616df3435339e8f4a0f38306edd0a74e4abab8953cb92ae17c6549",
+      "micro_usd": null,
+      "priced_micro_usd": "0",
+      "lines": 0,
+      "unpriced_lines": 0,
+      "partial_lines": 0,
+      "inconsistent_lines": 0,
+      "tokens": {
+        "input": "0",
+        "output": "0",
+        "cache_read": "0",
+        "cache_write_5m": "0",
+        "cache_write_1h": "0",
+        "reasoning": "0"
+      },
+      "models": [],
+      "provenance": "none"
+    },
+    "authorship": {
+      "algo_version": 28,
+      "lines_total": 855,
+      "authored": 0,
+      "pasted": 0,
+      "read": 0,
+      "absent": 855,
+      "authored_coverage": "0.000000000",
+      "micro_usd_per_surviving_line": null,
+      "dead_spend": null
+    },
+    "eligibility": {
+      "ranked": true,
+      "prize_eligible": false,
+      "efficiency_eligible": false,
+      "reasons": [
+        "non_compliant",
+        "no_transcripts",
+        "cost_unpriced",
+        "below_hold_cash"
+      ]
+    },
+    "flags": [
+      "chain_warnings",
+      "fee_fallback"
+    ]
+  },
+  "result_sha256": "b65e02c04a0b6c20b02cc1b630c8de1f0b5106af7a7a68b155ce37634bb8b0a8",
+  "action_log_sha256": "1b061deca0b54c0a510b22cc2edde0e84fcd040b9f5db9c89b919fe5d71950d8",
+  "l1": {
+    "reproduced": true,
+    "error": null
+  },
+  "mismatches": [
+    "node: the server's grader process runs node v26.13.1, this one node v24.22.1. That is the grader's own Node, which harness_version names and so result_sha256 carries; it is not the entry's: on the server the entry runs in the competition's pinned image (node22: Node 22.23.4, python3.13: Python 3.13.17), as under --driver docker here, and under --driver process on this machine's node, so on its own this difference moves result_sha256, not what the entry runs on or scores"
+  ],
+  "expected": null,
+  "notes": [
+    "process driver: the bot ran on this machine unisolated and the score records no image digest; a server grading in its docker sandbox records one, so only a server on the process driver (a dev server) records this result_sha256"
+  ],
+  "stderr_tail": "",
+  "concentration": {
+    "coins": 2,
+    "top_gain_lamports": "262801881",
+    "gains_lamports": "262801881",
+    "share_of_gains": 1,
+    "net_without_top_lamports": "-9877462706"
+  }
+}

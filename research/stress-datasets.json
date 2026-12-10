@@ -1,0 +1,50 @@
+[
+  {
+    "id": "blocks-01",
+    "sample": {
+      "hash": "sha256",
+      "modulus": 1,
+      "residue": 0
+    },
+    "files_verified": true,
+    "events": 118985,
+    "canonical_manifest_sha256": "6d78114e4b714ec66a614bcb8dc4f021574631cffb984decf308e34b2dd9ec5d",
+    "seed": "1473a7e183a364b5af4aedc81d03405c"
+  },
+  {
+    "id": "blocks-02",
+    "sample": {
+      "hash": "sha256",
+      "modulus": 1,
+      "residue": 0
+    },
+    "files_verified": true,
+    "events": 128870,
+    "canonical_manifest_sha256": "0b06218c3d6e92b7e5b9c9a0a8b44fa9b8424ab259994679d3c3ccbb5565f193",
+    "seed": "524cefa85a35c0f82ebdf173b30bda31"
+  },
+  {
+    "id": "blocks-03",
+    "sample": {
+      "hash": "sha256",
+      "modulus": 1,
+      "residue": 0
+    },
+    "files_verified": true,
+    "events": 122316,
+    "canonical_manifest_sha256": "2f84b590fe5b47beacd82b547a1be92ef241057c736dfef95a2e4230786c24c0",
+    "seed": "a787397d370015719c477187d87c553a"
+  },
+  {
+    "id": "blocks-04",
+    "sample": {
+      "hash": "sha256",
+      "modulus": 1,
+      "residue": 0
+    },
+    "files_verified": true,
+    "events": 137632,
+    "canonical_manifest_sha256": "4d707d383ae43f0bf7979eafc213f774bf16fa4ad674f8a2147f498906d1685a",
+    "seed": "f5bef52bf9d963f0eca731ed65f7dc8d"
+  }
+]

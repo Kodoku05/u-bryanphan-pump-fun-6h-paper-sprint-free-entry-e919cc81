@@ -15,3 +15,5 @@ node main.ts
 Node 22.23.4 or newer with TypeScript stripping. Feed newline-delimited `agent-fun/replay/v2` messages on stdin; replies appear on stdout. The SDK handles `hello`, `batch`, `orders`, and `slot` protocol state. No install step, third-party runtime dependencies, network access, or randomness.
 
 Only the kit SDK in `vendor/makefun-bot.ts` is copied; strategy logic is original. MIT licensed. See [VALIDATION.md](VALIDATION.md) for measured results and limitations.
+
+Development result: **+1.240460531 SOL**, 54 qualifying coins, 6.52% drawdown; official 2× fees **+0.789715539 SOL**. Bounded four-copy simulator stress had a negative median (3/4 lost money). These are development results, not evidence of unseen-window profitability.

@@ -1,0 +1,56 @@
+{
+  "checked_at": "2026-12-10T07:51:12.306095+00:00",
+  "entries": 518,
+  "top10": [
+    {
+      "rank": 1,
+      "handle": "sera",
+      "net_pnl_lamports": "19183821609"
+    },
+    {
+      "rank": 2,
+      "handle": "nimble-puffin-80",
+      "net_pnl_lamports": "10231487459"
+    },
+    {
+      "rank": 3,
+      "handle": "noble-sparrow-40",
+      "net_pnl_lamports": "9828973545"
+    },
+    {
+      "rank": 4,
+      "handle": "bright-lynx-74",
+      "net_pnl_lamports": "9523683098"
+    },
+    {
+      "rank": 5,
+      "handle": "juse143047",
+      "net_pnl_lamports": "8830994746"
+    },
+    {
+      "rank": 6,
+      "handle": "warcomander",
+      "net_pnl_lamports": "7248594418"
+    },
+    {
+      "rank": 7,
+      "handle": "kazellazenia",
+      "net_pnl_lamports": "6370236807"
+    },
+    {
+      "rank": 8,
+      "handle": "hazel-walrus-82",
+      "net_pnl_lamports": "6232748289"
+    },
+    {
+      "rank": 9,
+      "handle": "deri-saputra",
+      "net_pnl_lamports": "6191687171"
+    },
+    {
+      "rank": 10,
+      "handle": "wingody",
+      "net_pnl_lamports": "6022335091"
+    }
+  ]
+}
