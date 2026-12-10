@@ -1,4 +1,0 @@
-{"segment":0,"diagnostics":{"stop":5,"hold":6,"collapse":3,"flow":1,"creator":7,"harvest":1,"trail":2},"params":{},"net":0.11348383900000059,"fee2approx":0.08345360000000059,"dd":0.014597784710752348,"mints":24,"fills":49,"top3":0.998052061576496}
-{"segment":1,"diagnostics":{"creator":7,"hold":11,"flow":3,"stop":4,"collapse":2,"harvest":1},"params":{},"net":-0.3571477689999991,"fee2approx":-0.45698778099999915,"dd":0.05725682547595756,"mints":26,"fills":59,"top3":1}
-{"segment":2,"diagnostics":{"creator":5,"collapse":1,"hold":9,"flow":2,"harvest":4,"trail":3,"stop":5},"params":{},"net":0.9482466899999995,"fee2approx":0.7818790589999995,"dd":0.04543345420814626,"mints":26,"fills":62,"top3":0.7275819799432458}
-{"segment":3,"diagnostics":{"creator":10,"stop":4,"hold":9,"harvest":2,"flow":2},"params":{},"net":0.4701624439999996,"fee2approx":0.3989588449999996,"dd":0.019216165426325316,"mints":25,"fills":52,"top3":0.9874309031277368}
