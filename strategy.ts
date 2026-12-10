@@ -3,9 +3,9 @@ import type {BotState, Batch, OrderInput} from './vendor/makefun-bot.ts';
 export const defaultParams = {
   buyers: 70, minTrades: 200, flow: 4, window: 120, medium: 480,
   creatorExit: .04, minSlots: 4, sellRatio: .8, creatorTolerance: .3, minAge: 20, highWindow: 480, reversal: .07, collapse: .65, minReserve: 6, maxReserve: 90, nearHigh: .94, acceleration: .65,
-  target: 2.2, dipTarget: .65, tranche: .4, addGain: .02, addDelay: 10,
+  target: 1.8, dipTarget: .65, tranche: .4, addGain: .04, addDelay: 16,
   stop: .22, trail: .24, arm: .10, hold: 2400, stale: 240,
-  dipBuyers: 60, dipReserve: 18, dipStop: .16, dipProfit: .26,
+  dipBuyers: 40, dipReserve: 18, dipStop: .16, dipProfit: .26,
   cooldown: 2400, harvest: .15, harvestReserve: 90, exposure: .44,
 };
 export type Params = typeof defaultParams;
@@ -18,6 +18,7 @@ const SOL=1e9;
 export function createStrategy(overrides:Partial<Params>={}) {
   const p={...defaultParams,...overrides};
   const coins=new Map<string,Coin>(), qualified=new Set<string>();
+  const liquidationMarks=new Map<string,{virtual_token_reserves:bigint;virtual_quote_reserves:bigint;real_quote_reserves:bigint}>();
   let firstSlot=0, firstTime=0, nowTime=0, peakEquity=10, batches=0;
   function stats(c:Coin,slot:number) {
     let buy=0,sell=0,prior=0,medium=0,large=0,cs=0,cb=0,hi=0,lo=Infinity;
@@ -34,7 +35,7 @@ export function createStrategy(overrides:Partial<Params>={}) {
     return {buy,sell,net:buy-sell,prior,medium,large,cs,cb,hi,lo,high,dipHigh,buyers:buyers.size,sellers:sellers.size,slots:slots.size};
   }
   function liquidation(s:BotState,mint:string) {
-    const h=s.positions.get(mint),c=s.curves.get(mint);if(!h||!c)return 0;
+    const h=s.positions.get(mint),c=liquidationMarks.get(mint)??s.curves.get(mint);if(!h||!c)return 0;
     const gross=h.token_amount*c.virtual_quote_reserves/(c.virtual_token_reserves+h.token_amount);
     const capped=gross<c.real_quote_reserves?gross:c.real_quote_reserves;
     const fee=s.hello.fees.protocol_bps_fallback+s.hello.fees.creator_bps_fallback;
@@ -43,6 +44,8 @@ export function createStrategy(overrides:Partial<Params>={}) {
   const diagnostics:Record<string,number>={};
   return {diagnostics,onBatch(s:BotState,b:Batch):OrderInput[] {
     if(!firstSlot)firstSlot=b.slot;
+    for(const mark of b.marks)liquidationMarks.set(mark.mint,{virtual_token_reserves:BigInt(mark.virtual_token_reserves),virtual_quote_reserves:BigInt(mark.virtual_quote_reserves),real_quote_reserves:BigInt(mark.real_quote_reserves)});
+    for(const mint of liquidationMarks.keys())if(!s.positions.has(mint))liquidationMarks.delete(mint);
     const touched=new Set<string>();
     for(const e of b.events) {
       if(e.block_time!==null){if(!firstTime)firstTime=e.block_time;nowTime=Math.max(nowTime,e.block_time);}
